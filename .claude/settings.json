@@ -1,0 +1,12 @@
+{
+  "outputStyle": "Tutor",
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Edit(**/*.py)",
+      "Edit(**/*.ipynb)",
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ]
+  }
+}
