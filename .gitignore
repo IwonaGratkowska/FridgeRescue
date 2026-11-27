@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FridgeRescue
+materials/
+.claude/settings.local.json
+.idea/
