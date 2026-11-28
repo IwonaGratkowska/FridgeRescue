@@ -19,16 +19,22 @@ Modele z zajęć: `gpt-5.4-mini` (LLM), `text-embedding-3-small` (embeddingi).
 - Julia: Vision, Streamlit, daty ważności w UI, testy Vision/UI.
 - Wspólnie: kontrakt danych, integracja, testy e2e, README.
 
-## Kontrakt danych (wersja robocza – język nazw do ustalenia 30.11)
+## Kontrakt danych (propozycja do akceptacji 30.11)
 ```json
 {
   "ingredients": [
-    {"name": "jajka", "quantity": 4, "unit": "szt", "expiry_date": "2026-12-03"}
+    {"name": "mleko", "quantity": 1, "unit": "l", "expiry_date": "2026-12-02"},
+    {"name": "jajko", "quantity": 6, "unit": "szt", "expiry_date": null}
   ],
   "zero_waste": false
 }
 ```
-`quantity`: liczba lub null · `unit`: g, kg, ml, l, szt lub null · `expiry_date`: RRRR-MM-DD lub null.
+- `name`: po polsku, małymi literami, mianownik liczby pojedynczej (`"jajko"`, nie `"jajka"`).
+- `quantity`: liczba albo `null` – „pół” zapisujemy jako `0.5`, nigdy jako tekst.
+- `unit`: jedna z `g`, `kg`, `ml`, `l`, `szt`, `opakowanie`, `łyżka`, `łyżeczka`, `szklanka`, `szczypta` albo `null`.
+- `expiry_date`: `RRRR-MM-DD` albo `null`.
+- Miary domowe (łyżka, szklanka) są pełnoprawne – przepisy zapisujemy tak, żeby dało się gotować bez wagi kuchennej.
+- Na później (opcjonalnie): pole `aliases` z odmianami nazwy i wersja angielska.
 
 ## Komendy
 Do uzupełnienia, gdy powstanie kod (uruchomienie, testy, lint).
