@@ -1,0 +1,22 @@
+[
+  {
+    "id": "owsianka-z-bananem",
+    "name": "Owsianka z bananem",
+    "servings": 1,
+    "time_minutes": 10,
+    "ingredients": [
+      {"name": "płatki owsiane", "quantity": 0.5, "unit": "szklanka"},
+      {"name": "mleko", "quantity": 1, "unit": "szklanka"},
+      {"name": "banan", "quantity": 1, "unit": "szt"},
+      {"name": "miód", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "cynamon", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Zagotuj mleko w małym garnku.",
+      "Wsyp płatki owsiane i gotuj na małym ogniu 3–5 minut, często mieszając.",
+      "Zdejmij z ognia, dodaj pokrojonego banana, miód i cynamon."
+    ],
+    "tags": ["śniadanie", "słodkie", "wegetariańskie", "szybkie"],
+    "source": {"type": "własny", "url": null}
+  }
+]

@@ -1,0 +1,7 @@
+python-dotenv
+langchain
+langchain-classic
+langchain-openai
+langchain-text-splitters
+numpy
+pydantic
