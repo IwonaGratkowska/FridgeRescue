@@ -1,18 +1,25 @@
 import base64
 import os
+from io import BytesIO
+from pathlib import Path
 from typing import Literal
 
 from dotenv import load_dotenv
-from PIL import Image, ImageOps
-from pydantic import BaseModel, Field
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
-from langchain_core.messages import SystemMessage, HumanMessage
+from PIL import Image, ImageOps
+from pillow_heif import register_heif_opener
+from pydantic import BaseModel, Field
+
+from ai.recipes import Unit
+
+register_heif_opener()
 
 
 class Product(BaseModel):
     name: str = Field(description="Nazwa produktu po polsku, w liczbie pojedynczej")
     quantity: float | None = Field(description="Ilość produktu lub null, jeśli nie jest znana")
-    unit: Literal["szt", "g", "ml", "nieznana"]
+    unit: Unit | None
     confidence: Literal["wysoka", "srednia", "niska"]
     notes: str = Field(description="Informacja o produkcie lub niepewności rozpoznania")
 
@@ -22,31 +29,34 @@ class ImageResult(BaseModel):
     comment: str
 
 
-def prepare_image(file):
-    with open(file, "rb") as image:
-        return base64.b64encode(image.read()).decode("utf-8")
+def prepare_image(file: str | Path) -> str:
+    with Image.open(file) as image:
+        with ImageOps.exif_transpose(image) as oriented_image:
+            with oriented_image.convert("RGB") as rgb_image, BytesIO() as buffer:
+                rgb_image.save(buffer, format="JPEG")
+                return base64.b64encode(buffer.getvalue()).decode("utf-8")
 
 
-def recognize_products(file):
+def recognize_products(file: str | Path) -> ImageResult:
     load_dotenv()
 
     if not os.getenv("OPENAI_API_KEY"):
         raise ValueError("Brak klucza OPENAI_API_KEY")
 
+    image_base64 = prepare_image(file)
+
     model = ChatOpenAI(model="gpt-4o-mini", temperature=0, timeout=90)
     vision_model = model.with_structured_output(ImageResult, method="json_schema")
 
-    image_base64 = prepare_image(file)
-
     instructions = """
     Rozpoznaj wyłącznie produkty spożywcze widoczne na zdjęciu.
-    Podawaj nazwy produktów po polsku, w liczbie pojedynczej.
+    Podawaj nazwy produktów po polsku, małymi literami, w liczbie pojedynczej.
     Policz całe, wyraźnie widoczne sztuki.
     Podaj masę lub objętość tylko wtedy, gdy opakowanie jest pełne,
     nieotwarte i ma czytelną informację o ilości.
     Nie traktuj miski ryżu, garści orzechów ani otwartego opakowania
     jako jednej sztuki produktu.
-    Jeśli ilość jest nieznana, zwróć quantity=null i unit="nieznana".
+    Jeśli ilość jest nieznana, zwróć quantity=null i unit=null.
     Nie zgaduj gramatury ani produktów niewidocznych na zdjęciu.
     Określ pewność rozpoznania każdego produktu.
     """
@@ -68,9 +78,9 @@ def recognize_products(file):
     result = vision_model.invoke(messages)
 
     for product in result.products:
-        if product.quantity is None or product.quantity <= 0 or product.unit == "nieznana":
+        if product.quantity is None or product.quantity <= 0 or product.unit is None:
             product.quantity = None
-            product.unit = "nieznana"
+            product.unit = None
 
     return result
 

@@ -6,3 +6,5 @@ langchain-text-splitters
 numpy
 pydantic
 pytest
+Pillow
+pillow-heif
