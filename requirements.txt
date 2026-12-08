@@ -5,3 +5,4 @@ langchain-openai
 langchain-text-splitters
 numpy
 pydantic
+pytest
