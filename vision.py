@@ -29,7 +29,7 @@ class ImageResult(BaseModel):
     comment: str
 
 
-def prepare_image(file: str | Path) -> str:
+def prepare_image(file: str | Path | BytesIO) -> str:
     with Image.open(file) as image:
         with ImageOps.exif_transpose(image) as oriented_image:
             with oriented_image.convert("RGB") as rgb_image, BytesIO() as buffer:
@@ -37,7 +37,7 @@ def prepare_image(file: str | Path) -> str:
                 return base64.b64encode(buffer.getvalue()).decode("utf-8")
 
 
-def recognize_products(file: str | Path) -> ImageResult:
+def recognize_products(file: str | Path | BytesIO) -> ImageResult:
     load_dotenv()
 
     if not os.getenv("OPENAI_API_KEY"):
