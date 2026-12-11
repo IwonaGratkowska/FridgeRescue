@@ -37,7 +37,12 @@ Modele OpenAI: LLM do wyboru. Embeddingi `text-embedding-3-small` – ten sam mo
 - Na później (opcjonalnie): pole `aliases` z odmianami nazwy i wersja angielska.
 
 ## Komendy
-Do uzupełnienia, gdy powstanie kod (uruchomienie, testy, lint).
+Z katalogu głównego projektu, w aktywnym `.venv`:
+- instalacja zależności: `python -m pip install -r requirements.txt`
+- klucz API: skopiuj `.env.example` do `.env` i uzupełnij `OPENAI_API_KEY`
+- testy: `python -m pytest` (bez wywołań API)
+- uruchomienie aplikacji: do uzupełnienia po scaleniu interfejsu Streamlit
+- lint: nie skonfigurowany
 
 ## Konwencje
 - PEP 8, type hints, Pydantic dla danych przekazywanych między modułami.
