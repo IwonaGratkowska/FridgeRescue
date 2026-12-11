@@ -5,7 +5,7 @@ Aplikacja „co ugotować z tego, co mam w lodówce”: zdjęcie lub ręczne wpi
 
 ## Stos
 Python, Streamlit, LangChain, langchain-openai, InMemoryVectorStore, Pydantic, LangSmith, pytest, GitHub Actions. Bez FastAPI, LangGraph i multi-agentów.
-Modele OpenAI: LLM do wyboru embeddingi `text-embedding-3-small` – ten sam model do budowy indeksu i do zapytań.
+Modele OpenAI: LLM do wyboru. Embeddingi `text-embedding-3-small` – ten sam model do budowy indeksu i do zapytań.
 
 ## Struktura
 - `frontend/` – interfejs Streamlit
