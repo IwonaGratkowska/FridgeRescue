@@ -12,3 +12,9 @@ def build_vector_store(documents: list[Document]) -> InMemoryVectorStore:
     vector_store = InMemoryVectorStore(embeddings)
     vector_store.add_documents(documents)
     return vector_store
+
+
+def search_recipes(vector_store: InMemoryVectorStore, query: str, k: int = 3) -> list[str]:
+    results = vector_store.similarity_search(query, k=k)
+    ids = [document.metadata["id"] for document in results]
+    return ids
