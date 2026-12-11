@@ -18,5 +18,656 @@
     ],
     "tags": ["śniadanie", "słodkie", "wegetariańskie", "szybkie"],
     "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "szakszuka",
+    "name": "Szakszuka",
+    "servings": 2,
+    "time_minutes": 25,
+    "ingredients": [
+      {"name": "jajko", "quantity": 4, "unit": "szt"},
+      {"name": "passata", "quantity": 2, "unit": "szklanka"},
+      {"name": "papryka czerwona", "quantity": 1, "unit": "szt"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "czosnek", "quantity": 2, "unit": "szt"},
+      {"name": "oliwa", "quantity": 2, "unit": "łyżka"},
+      {"name": "papryka słodka mielona", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"},
+      {"name": "pieprz", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Pokrój cebulę i paprykę w kostkę, czosnek posiekaj.",
+      "Podsmaż cebulę i paprykę na oliwie przez 5 minut, dodaj czosnek i paprykę mieloną.",
+      "Wlej passatę, dopraw solą i pieprzem, gotuj 10 minut.",
+      "Zrób w sosie 4 wgłębienia, wbij jajka, przykryj i gotuj 5–7 minut, aż białka się zetną."
+    ],
+    "tags": ["śniadanie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "jajecznica-ze-szczypiorkiem",
+    "name": "Jajecznica ze szczypiorkiem",
+    "servings": 1,
+    "time_minutes": 10,
+    "ingredients": [
+      {"name": "jajko", "quantity": 3, "unit": "szt"},
+      {"name": "masło", "quantity": 1, "unit": "łyżka"},
+      {"name": "szczypiorek", "quantity": 1, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"},
+      {"name": "pieprz", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Rozpuść masło na patelni na małym ogniu.",
+      "Wbij jajka i mieszaj powoli, aż się zetną.",
+      "Dopraw solą i pieprzem, posyp szczypiorkiem."
+    ],
+    "tags": ["śniadanie", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "placki-z-jogurtu-i-banana",
+    "name": "Placki z jogurtu i banana",
+    "servings": 2,
+    "time_minutes": 20,
+    "ingredients": [
+      {"name": "mąka pszenna", "quantity": 1, "unit": "szklanka"},
+      {"name": "jogurt naturalny", "quantity": 1, "unit": "szklanka"},
+      {"name": "jajko", "quantity": 1, "unit": "szt"},
+      {"name": "banan", "quantity": 1, "unit": "szt"},
+      {"name": "proszek do pieczenia", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "olej", "quantity": 1, "unit": "łyżka"}
+    ],
+    "steps": [
+      "Rozgnieć banana widelcem.",
+      "Wymieszaj banana z jogurtem, jajkiem, mąką i proszkiem do pieczenia.",
+      "Smaż małe placki na rozgrzanym oleju po 2 minuty z każdej strony."
+    ],
+    "tags": ["śniadanie", "słodkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "omlet-z-warzywami",
+    "name": "Omlet z warzywami",
+    "servings": 1,
+    "time_minutes": 15,
+    "ingredients": [
+      {"name": "jajko", "quantity": 3, "unit": "szt"},
+      {"name": "papryka czerwona", "quantity": 0.5, "unit": "szt"},
+      {"name": "pomidor", "quantity": 1, "unit": "szt"},
+      {"name": "ser żółty", "quantity": 2, "unit": "łyżka"},
+      {"name": "masło", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Pokrój paprykę i pomidora w kostkę, zetrzyj ser.",
+      "Roztrzep jajka z solą.",
+      "Podsmaż warzywa na maśle przez 3 minuty, zalej jajkami.",
+      "Smaż pod przykryciem na małym ogniu 4–5 minut, posyp serem i złóż na pół."
+    ],
+    "tags": ["śniadanie", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "tosty-z-serem-i-pomidorem",
+    "name": "Tosty z serem i pomidorem",
+    "servings": 1,
+    "time_minutes": 10,
+    "ingredients": [
+      {"name": "chleb tostowy", "quantity": 4, "unit": "szt"},
+      {"name": "ser żółty", "quantity": 4, "unit": "szt"},
+      {"name": "pomidor", "quantity": 1, "unit": "szt"},
+      {"name": "masło", "quantity": 1, "unit": "łyżka"}
+    ],
+    "steps": [
+      "Posmaruj kromki masłem z jednej strony.",
+      "Na dwie kromki połóż ser i plastry pomidora, przykryj pozostałymi kromkami masłem na zewnątrz.",
+      "Opiekaj w opiekaczu albo na patelni po 2–3 minuty z każdej strony."
+    ],
+    "tags": ["śniadanie", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "lazania",
+    "name": "Lazania",
+    "servings": 4,
+    "time_minutes": 90,
+    "ingredients": [
+      {"name": "makaron lasagne", "quantity": 1, "unit": "opakowanie"},
+      {"name": "mięso mielone", "quantity": 500, "unit": "g"},
+      {"name": "passata", "quantity": 2, "unit": "szklanka"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "czosnek", "quantity": 2, "unit": "szt"},
+      {"name": "mleko", "quantity": 2, "unit": "szklanka"},
+      {"name": "masło", "quantity": 3, "unit": "łyżka"},
+      {"name": "mąka pszenna", "quantity": 3, "unit": "łyżka"},
+      {"name": "ser żółty", "quantity": 1, "unit": "szklanka"},
+      {"name": "oliwa", "quantity": 1, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"},
+      {"name": "pieprz", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Podsmaż na oliwie posiekaną cebulę i czosnek, dodaj mięso i smaż, aż się zrumieni.",
+      "Wlej passatę, dopraw i duś 15 minut.",
+      "Beszamel: rozpuść masło, dodaj mąkę, mieszaj minutę, stopniowo wlewaj mleko i gotuj, aż zgęstnieje.",
+      "W naczyniu układaj warstwy: sos mięsny, makaron, beszamel. Powtórz 3 razy, na wierzch daj starty ser.",
+      "Piecz 40 minut w 180°C."
+    ],
+    "tags": ["obiad"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "spaghetti-bolognese",
+    "name": "Spaghetti bolognese",
+    "servings": 2,
+    "time_minutes": 35,
+    "ingredients": [
+      {"name": "makaron spaghetti", "quantity": 200, "unit": "g"},
+      {"name": "mięso mielone", "quantity": 250, "unit": "g"},
+      {"name": "passata", "quantity": 1, "unit": "szklanka"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "czosnek", "quantity": 1, "unit": "szt"},
+      {"name": "oliwa", "quantity": 1, "unit": "łyżka"},
+      {"name": "oregano", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Ugotuj makaron według opakowania.",
+      "Podsmaż na oliwie posiekaną cebulę i czosnek, dodaj mięso i smaż 5–7 minut.",
+      "Wlej passatę, dodaj oregano i sól, duś 15 minut.",
+      "Wymieszaj sos z makaronem."
+    ],
+    "tags": ["obiad"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "makaron-z-pesto-i-pomidorkami",
+    "name": "Makaron z pesto i pomidorkami",
+    "servings": 2,
+    "time_minutes": 15,
+    "ingredients": [
+      {"name": "makaron", "quantity": 200, "unit": "g"},
+      {"name": "pesto", "quantity": 4, "unit": "łyżka"},
+      {"name": "pomidorki koktajlowe", "quantity": 10, "unit": "szt"},
+      {"name": "parmezan", "quantity": 2, "unit": "łyżka"}
+    ],
+    "steps": [
+      "Ugotuj makaron według opakowania.",
+      "Przekrój pomidorki na pół.",
+      "Wymieszaj odcedzony makaron z pesto i pomidorkami, posyp parmezanem."
+    ],
+    "tags": ["obiad", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "risotto-z-pieczarkami",
+    "name": "Risotto z pieczarkami",
+    "servings": 2,
+    "time_minutes": 35,
+    "ingredients": [
+      {"name": "ryż do risotto", "quantity": 1, "unit": "szklanka"},
+      {"name": "pieczarka", "quantity": 250, "unit": "g"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "bulion warzywny", "quantity": 4, "unit": "szklanka"},
+      {"name": "parmezan", "quantity": 3, "unit": "łyżka"},
+      {"name": "masło", "quantity": 1, "unit": "łyżka"},
+      {"name": "oliwa", "quantity": 1, "unit": "łyżka"}
+    ],
+    "steps": [
+      "Podsmaż posiekaną cebulę na oliwie, dodaj pokrojone pieczarki i smaż 5 minut.",
+      "Dodaj ryż i mieszaj minutę.",
+      "Wlewaj gorący bulion po szklance, mieszając, aż ryż wchłonie płyn (ok. 20 minut).",
+      "Na koniec wmieszaj masło i parmezan."
+    ],
+    "tags": ["obiad", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "kurczak-curry-z-ryzem",
+    "name": "Kurczak curry z ryżem",
+    "servings": 2,
+    "time_minutes": 30,
+    "ingredients": [
+      {"name": "pierś z kurczaka", "quantity": 300, "unit": "g"},
+      {"name": "mleko kokosowe", "quantity": 1, "unit": "opakowanie"},
+      {"name": "przyprawa curry", "quantity": 2, "unit": "łyżeczka"},
+      {"name": "ryż", "quantity": 1, "unit": "szklanka"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "olej", "quantity": 1, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Ugotuj ryż według opakowania.",
+      "Pokrój kurczaka w kostkę, cebulę posiekaj.",
+      "Podsmaż cebulę na oleju, dodaj kurczaka i curry, smaż 5 minut.",
+      "Wlej mleko kokosowe, dopraw solą i gotuj 10 minut. Podawaj z ryżem."
+    ],
+    "tags": ["obiad"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "leczo",
+    "name": "Leczo",
+    "servings": 3,
+    "time_minutes": 40,
+    "ingredients": [
+      {"name": "papryka czerwona", "quantity": 2, "unit": "szt"},
+      {"name": "cukinia", "quantity": 1, "unit": "szt"},
+      {"name": "kiełbasa", "quantity": 200, "unit": "g"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "passata", "quantity": 1, "unit": "szklanka"},
+      {"name": "olej", "quantity": 1, "unit": "łyżka"},
+      {"name": "papryka słodka mielona", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Pokrój kiełbasę w plastry, warzywa w kostkę.",
+      "Podsmaż kiełbasę i cebulę na oleju.",
+      "Dodaj paprykę i cukinię, smaż 5 minut.",
+      "Wlej passatę, dopraw papryką mieloną i solą, duś pod przykryciem 20 minut."
+    ],
+    "tags": ["obiad"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "zupa-pomidorowa-z-ryzem",
+    "name": "Zupa pomidorowa z ryżem",
+    "servings": 4,
+    "time_minutes": 30,
+    "ingredients": [
+      {"name": "bulion", "quantity": 1.5, "unit": "l"},
+      {"name": "passata", "quantity": 2, "unit": "szklanka"},
+      {"name": "ryż", "quantity": 0.5, "unit": "szklanka"},
+      {"name": "śmietana", "quantity": 3, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"},
+      {"name": "pieprz", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Ugotuj ryż osobno albo użyj ugotowanego wcześniej.",
+      "Zagotuj bulion, dodaj passatę i gotuj 10 minut.",
+      "Zahartuj śmietanę kilkoma łyżkami zupy i wlej do garnka.",
+      "Dopraw, podawaj z ryżem."
+    ],
+    "tags": ["obiad"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "zupa-krem-z-dyni",
+    "name": "Zupa krem z dyni",
+    "servings": 4,
+    "time_minutes": 40,
+    "ingredients": [
+      {"name": "dynia", "quantity": 1, "unit": "kg"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "czosnek", "quantity": 1, "unit": "szt"},
+      {"name": "bulion warzywny", "quantity": 1, "unit": "l"},
+      {"name": "śmietana", "quantity": 4, "unit": "łyżka"},
+      {"name": "oliwa", "quantity": 1, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Obierz dynię i pokrój w kostkę.",
+      "Podsmaż cebulę i czosnek na oliwie, dodaj dynię i bulion.",
+      "Gotuj 20 minut, aż dynia zmięknie.",
+      "Zmiksuj na krem, dodaj śmietanę i dopraw solą."
+    ],
+    "tags": ["obiad", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "placki-ziemniaczane",
+    "name": "Placki ziemniaczane",
+    "servings": 3,
+    "time_minutes": 40,
+    "ingredients": [
+      {"name": "ziemniak", "quantity": 1, "unit": "kg"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "jajko", "quantity": 1, "unit": "szt"},
+      {"name": "mąka pszenna", "quantity": 3, "unit": "łyżka"},
+      {"name": "olej", "quantity": 4, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Zetrzyj ziemniaki i cebulę na drobnych oczkach, odlej nadmiar wody.",
+      "Dodaj jajko, mąkę i sól, wymieszaj.",
+      "Smaż placki na rozgrzanym oleju po 3 minuty z każdej strony."
+    ],
+    "tags": ["obiad", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "chili-sin-carne",
+    "name": "Chili sin carne",
+    "servings": 3,
+    "time_minutes": 35,
+    "ingredients": [
+      {"name": "fasola czerwona", "quantity": 1, "unit": "opakowanie"},
+      {"name": "kukurydza", "quantity": 1, "unit": "opakowanie"},
+      {"name": "passata", "quantity": 2, "unit": "szklanka"},
+      {"name": "papryka czerwona", "quantity": 1, "unit": "szt"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "czosnek", "quantity": 2, "unit": "szt"},
+      {"name": "oliwa", "quantity": 1, "unit": "łyżka"},
+      {"name": "kumin", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "chili", "quantity": 1, "unit": "szczypta"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Podsmaż na oliwie cebulę, czosnek i pokrojoną paprykę.",
+      "Dodaj kumin i chili, smaż minutę.",
+      "Dodaj odsączoną fasolę, kukurydzę i passatę.",
+      "Duś 20 minut, dopraw solą."
+    ],
+    "tags": ["obiad", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "ryz-smazony-z-jajkiem",
+    "name": "Ryż smażony z jajkiem",
+    "servings": 2,
+    "time_minutes": 15,
+    "ingredients": [
+      {"name": "ryż ugotowany", "quantity": 2, "unit": "szklanka"},
+      {"name": "jajko", "quantity": 2, "unit": "szt"},
+      {"name": "groszek mrożony", "quantity": 0.5, "unit": "szklanka"},
+      {"name": "marchewka", "quantity": 1, "unit": "szt"},
+      {"name": "sos sojowy", "quantity": 2, "unit": "łyżka"},
+      {"name": "olej", "quantity": 1, "unit": "łyżka"}
+    ],
+    "steps": [
+      "Pokrój marchewkę w drobną kostkę i podsmaż z groszkiem na oleju przez 4 minuty.",
+      "Odsuń warzywa na bok, wbij jajka i mieszaj, aż się zetną.",
+      "Dodaj ryż i sos sojowy, smaż całość 3–4 minuty."
+    ],
+    "tags": ["obiad", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "salatka-grecka",
+    "name": "Sałatka grecka",
+    "servings": 2,
+    "time_minutes": 10,
+    "ingredients": [
+      {"name": "pomidor", "quantity": 2, "unit": "szt"},
+      {"name": "ogórek", "quantity": 1, "unit": "szt"},
+      {"name": "ser feta", "quantity": 1, "unit": "opakowanie"},
+      {"name": "oliwki", "quantity": 10, "unit": "szt"},
+      {"name": "cebula czerwona", "quantity": 0.5, "unit": "szt"},
+      {"name": "oliwa", "quantity": 2, "unit": "łyżka"},
+      {"name": "oregano", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Pokrój pomidory, ogórka i cebulę.",
+      "Dodaj oliwki i pokruszoną fetę.",
+      "Polej oliwą i posyp oregano."
+    ],
+    "tags": ["kolacja", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "quesadilla-z-serem-i-fasola",
+    "name": "Quesadilla z serem i fasolą",
+    "servings": 2,
+    "time_minutes": 15,
+    "ingredients": [
+      {"name": "tortilla", "quantity": 4, "unit": "szt"},
+      {"name": "ser żółty", "quantity": 1, "unit": "szklanka"},
+      {"name": "fasola czerwona", "quantity": 0.5, "unit": "opakowanie"},
+      {"name": "kukurydza", "quantity": 0.5, "unit": "opakowanie"}
+    ],
+    "steps": [
+      "Zetrzyj ser, odsącz fasolę i kukurydzę.",
+      "Na dwie tortille rozłóż ser, fasolę i kukurydzę, przykryj pozostałymi.",
+      "Smaż na suchej patelni po 2–3 minuty z każdej strony, pokrój w trójkąty."
+    ],
+    "tags": ["kolacja", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "pasta-z-twarozku-i-rzodkiewki",
+    "name": "Pasta z twarożku i rzodkiewki",
+    "servings": 2,
+    "time_minutes": 10,
+    "ingredients": [
+      {"name": "twaróg", "quantity": 250, "unit": "g"},
+      {"name": "jogurt naturalny", "quantity": 3, "unit": "łyżka"},
+      {"name": "rzodkiewka", "quantity": 6, "unit": "szt"},
+      {"name": "szczypiorek", "quantity": 2, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"},
+      {"name": "pieprz", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Rozgnieć twaróg widelcem z jogurtem.",
+      "Dodaj pokrojoną rzodkiewkę i szczypiorek.",
+      "Dopraw solą i pieprzem, podawaj z pieczywem."
+    ],
+    "tags": ["kolacja", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "zapiekanka-makaronowa-z-brokulem",
+    "name": "Zapiekanka makaronowa z brokułem",
+    "servings": 3,
+    "time_minutes": 40,
+    "ingredients": [
+      {"name": "makaron", "quantity": 250, "unit": "g"},
+      {"name": "brokuł", "quantity": 1, "unit": "szt"},
+      {"name": "ser żółty", "quantity": 1, "unit": "szklanka"},
+      {"name": "śmietana", "quantity": 1, "unit": "szklanka"},
+      {"name": "jajko", "quantity": 1, "unit": "szt"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Ugotuj makaron, a brokuł podziel na różyczki i gotuj 3 minuty.",
+      "Wymieszaj śmietanę z jajkiem, połową sera i solą.",
+      "Przełóż makaron i brokuł do naczynia, zalej sosem, posyp resztą sera.",
+      "Piecz 20 minut w 190°C."
+    ],
+    "tags": ["kolacja", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "brownie",
+    "name": "Brownie",
+    "servings": 8,
+    "time_minutes": 45,
+    "ingredients": [
+      {"name": "czekolada gorzka", "quantity": 200, "unit": "g"},
+      {"name": "masło", "quantity": 200, "unit": "g"},
+      {"name": "cukier", "quantity": 1, "unit": "szklanka"},
+      {"name": "jajko", "quantity": 3, "unit": "szt"},
+      {"name": "mąka pszenna", "quantity": 0.5, "unit": "szklanka"},
+      {"name": "kakao", "quantity": 2, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Rozpuść czekoladę z masłem w garnku na małym ogniu, przestudź.",
+      "Ubij jajka z cukrem, wmieszaj masę czekoladową.",
+      "Dodaj przesianą mąkę, kakao i sól, krótko wymieszaj.",
+      "Przełóż do formy wyłożonej papierem i piecz 25 minut w 180°C."
+    ],
+    "tags": ["słodkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "racuchy-z-jablkami",
+    "name": "Racuchy z jabłkami",
+    "servings": 3,
+    "time_minutes": 30,
+    "ingredients": [
+      {"name": "mąka pszenna", "quantity": 2, "unit": "szklanka"},
+      {"name": "mleko", "quantity": 1, "unit": "szklanka"},
+      {"name": "jajko", "quantity": 1, "unit": "szt"},
+      {"name": "jabłko", "quantity": 2, "unit": "szt"},
+      {"name": "proszek do pieczenia", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "cukier", "quantity": 1, "unit": "łyżka"},
+      {"name": "olej", "quantity": 4, "unit": "łyżka"}
+    ],
+    "steps": [
+      "Wymieszaj mąkę, mleko, jajko, cukier i proszek do pieczenia na gęste ciasto.",
+      "Obierz jabłka i pokrój w cienkie plasterki, wmieszaj do ciasta.",
+      "Smaż łyżką na rozgrzanym oleju po 2–3 minuty z każdej strony."
+    ],
+    "tags": ["słodkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "pieczone-jablka-z-cynamonem",
+    "name": "Pieczone jabłka z cynamonem",
+    "servings": 2,
+    "time_minutes": 35,
+    "ingredients": [
+      {"name": "jabłko", "quantity": 2, "unit": "szt"},
+      {"name": "płatki owsiane", "quantity": 2, "unit": "łyżka"},
+      {"name": "miód", "quantity": 2, "unit": "łyżeczka"},
+      {"name": "cynamon", "quantity": 1, "unit": "szczypta"},
+      {"name": "masło", "quantity": 1, "unit": "łyżeczka"}
+    ],
+    "steps": [
+      "Wydrąż gniazda nasienne z jabłek.",
+      "Wymieszaj płatki owsiane z miodem, cynamonem i masłem, nafaszeruj jabłka.",
+      "Piecz 25 minut w 180°C."
+    ],
+    "tags": ["słodkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+    {
+    "id": "nalesniki-z-twarogiem",
+    "name": "Naleśniki z twarogiem",
+    "servings": 3,
+    "time_minutes": 40,
+    "ingredients": [
+      {"name": "mąka pszenna", "quantity": 1, "unit": "szklanka"},
+      {"name": "mleko", "quantity": 1, "unit": "szklanka"},
+      {"name": "woda gazowana", "quantity": 0.5, "unit": "szklanka"},
+      {"name": "jajko", "quantity": 2, "unit": "szt"},
+      {"name": "twaróg", "quantity": 250, "unit": "g"},
+      {"name": "jogurt naturalny", "quantity": 2, "unit": "łyżka"},
+      {"name": "cukier", "quantity": 1, "unit": "łyżka"},
+      {"name": "olej", "quantity": 1, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Zmiksuj mąkę, mleko, wodę, jajka, olej i sól na gładkie ciasto, odstaw na 10 minut.",
+      "Smaż cienkie naleśniki na rozgrzanej patelni po ok. 1 minucie z każdej strony.",
+      "Rozgnieć twaróg z jogurtem i cukrem.",
+      "Posmaruj naleśniki twarogiem i zwiń."
+    ],
+    "tags": ["słodkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "tosty-z-awokado-i-jajkiem",
+    "name": "Tosty z awokado i jajkiem",
+    "servings": 1,
+    "time_minutes": 10,
+    "ingredients": [
+      {"name": "chleb", "quantity": 2, "unit": "szt"},
+      {"name": "awokado", "quantity": 1, "unit": "szt"},
+      {"name": "jajko", "quantity": 2, "unit": "szt"},
+      {"name": "sok z cytryny", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"},
+      {"name": "pieprz", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Opiecz kromki chleba w tosterze albo na suchej patelni.",
+      "Rozgnieć awokado z sokiem z cytryny, solą i pieprzem.",
+      "Usmaż jajka sadzone.",
+      "Posmaruj tosty awokado i połóż na nich jajka."
+    ],
+    "tags": ["śniadanie", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "hummus-z-warzywami",
+    "name": "Hummus z warzywami",
+    "servings": 3,
+    "time_minutes": 10,
+    "ingredients": [
+      {"name": "ciecierzyca", "quantity": 1, "unit": "opakowanie"},
+      {"name": "tahini", "quantity": 2, "unit": "łyżka"},
+      {"name": "sok z cytryny", "quantity": 2, "unit": "łyżka"},
+      {"name": "czosnek", "quantity": 1, "unit": "szt"},
+      {"name": "oliwa", "quantity": 3, "unit": "łyżka"},
+      {"name": "marchewka", "quantity": 2, "unit": "szt"},
+      {"name": "ogórek", "quantity": 1, "unit": "szt"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Odsącz ciecierzycę, zostaw kilka łyżek zalewy.",
+      "Zmiksuj ciecierzycę z tahini, sokiem z cytryny, czosnkiem, oliwą i solą, w razie potrzeby rozrzedź zalewą.",
+      "Pokrój marchewkę i ogórka w słupki i podawaj z hummusem."
+    ],
+    "tags": ["kolacja", "szybkie", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "zupa-ogorkowa",
+    "name": "Zupa ogórkowa",
+    "servings": 4,
+    "time_minutes": 40,
+    "ingredients": [
+      {"name": "bulion", "quantity": 1.5, "unit": "l"},
+      {"name": "ogórek kiszony", "quantity": 4, "unit": "szt"},
+      {"name": "ziemniak", "quantity": 4, "unit": "szt"},
+      {"name": "marchewka", "quantity": 1, "unit": "szt"},
+      {"name": "śmietana", "quantity": 3, "unit": "łyżka"},
+      {"name": "koperek", "quantity": 1, "unit": "łyżka"},
+      {"name": "pieprz", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Obierz ziemniaki i marchewkę, pokrój w kostkę i gotuj w bulionie 15 minut.",
+      "Zetrzyj ogórki na grubych oczkach i dodaj do zupy, gotuj 10 minut.",
+      "Zahartuj śmietanę kilkoma łyżkami zupy i wlej do garnka.",
+      "Dopraw pieprzem i posyp koperkiem."
+    ],
+    "tags": ["obiad"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "pieczone-udka-z-ziemniakami",
+    "name": "Pieczone udka z ziemniakami",
+    "servings": 2,
+    "time_minutes": 60,
+    "ingredients": [
+      {"name": "udko z kurczaka", "quantity": 4, "unit": "szt"},
+      {"name": "ziemniak", "quantity": 6, "unit": "szt"},
+      {"name": "cebula", "quantity": 1, "unit": "szt"},
+      {"name": "oliwa", "quantity": 3, "unit": "łyżka"},
+      {"name": "papryka słodka mielona", "quantity": 1, "unit": "łyżeczka"},
+      {"name": "czosnek", "quantity": 2, "unit": "szt"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"},
+      {"name": "pieprz", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Natrzyj udka oliwą, papryką, przeciśniętym czosnkiem, solą i pieprzem.",
+      "Pokrój ziemniaki w ćwiartki, a cebulę w piórka, wymieszaj z resztą oliwy i solą.",
+      "Ułóż wszystko w naczyniu, udka na wierzchu.",
+      "Piecz 45 minut w 200°C, aż skórka się zarumieni."
+    ],
+    "tags": ["obiad"],
+    "source": {"type": "własny", "url": null}
+  },
+  {
+    "id": "frittata-z-warzywami",
+    "name": "Frittata z warzywami",
+    "servings": 2,
+    "time_minutes": 25,
+    "ingredients": [
+      {"name": "jajko", "quantity": 5, "unit": "szt"},
+      {"name": "cukinia", "quantity": 0.5, "unit": "szt"},
+      {"name": "papryka czerwona", "quantity": 0.5, "unit": "szt"},
+      {"name": "ziemniak ugotowany", "quantity": 2, "unit": "szt"},
+      {"name": "ser żółty", "quantity": 3, "unit": "łyżka"},
+      {"name": "oliwa", "quantity": 1, "unit": "łyżka"},
+      {"name": "sól", "quantity": 1, "unit": "szczypta"}
+    ],
+    "steps": [
+      "Pokrój warzywa i ugotowane ziemniaki w kostkę, podsmaż na oliwie na patelni nadającej się do piekarnika.",
+      "Roztrzep jajka z solą i połową sera, zalej warzywa.",
+      "Smaż 3 minuty na małym ogniu, posyp resztą sera.",
+      "Zapiekaj 10 minut w 180°C."
+    ],
+    "tags": ["kolacja", "wegetariańskie"],
+    "source": {"type": "własny", "url": null}
   }
 ]

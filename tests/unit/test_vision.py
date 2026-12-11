@@ -6,7 +6,7 @@ import pytest
 from PIL import Image, UnidentifiedImageError
 from pydantic import ValidationError
 
-import vision
+from ai import vision
 
 
 @pytest.mark.parametrize(
