@@ -22,3 +22,11 @@ def test_empty_list(tmp_path: Path):
     path.write_text('[]', encoding="utf-8")
     recipes = loader.load_recipes(path)
     assert recipes == []
+
+
+def test_get_recipes_by_ids():
+    path = Path("data/recipes.json")
+    recipes = loader.load_recipes(path)
+    found = loader.get_recipes_by_ids(recipes, ["brownie", "leczo"])
+    names = [recipe.name for recipe in found]
+    assert names == ["Brownie", "Leczo"]
