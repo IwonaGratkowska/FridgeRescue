@@ -37,3 +37,9 @@ def test_rank_recipes_order():
         [recipe_none, recipe_full, recipe_half],
         available=["jajko", "mleko"])
     assert [ranked.recipe.id for ranked in ranking] == ["full", "half", "none"]
+
+
+def test_rank_recipes_cleans_input():
+    recipe = make_recipe("test", ["jajko"])
+    ranking = rank_recipes([recipe], available=[" Jajko "])
+    assert ranking[0].matched == ["jajko"]
