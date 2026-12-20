@@ -1,38 +1,47 @@
 # Raport z użycia agentów kodujących
 
-## Narzędzia
-Claude Code 2.1.332 w PyCharm (wtyczka Claude Code [Beta]).
+## 1. Narzędzia
+- **Iwona:** Claude Code 2.1.332 w PyCharm (wtyczka Claude Code [Beta]).
+- **Julia:** _do uzupełnienia_
 
-## Konfiguracja
-- `CLAUDE.md` – opis projektu, kontrakt danych, konwencje.
-- `.claude/output-styles/tutor.md` – tryb korepetytora: agent wyjaśnia, wskazuje wzorce i sprawdza kod, ale go nie pisze.
-- `.claude/settings.json` – blokada edycji .py/.ipynb, odczytu .env oraz git commit/push.
+## 2. Do czego
+Agent działał jako korepetytor: prowadził pytaniami i wskazówkami, wskazywał wzorce w notebookach z zajęć, czytał nasz kod, uruchamiał testy i sprawdzał przypadki brzegowe. Cały kod .py (aplikacja i testy) napisałyśmy same. Agent edytował tylko pliki pomocnicze: `CLAUDE.md`, `AGENTS_REPORT.md`, opisy pull requestów.
 
-Dlaczego tryb korepetytora: każdą linijkę kodu musimy umieć obronić, więc kod piszemy same.
+| Etap | Kto | Jak pomógł agent | Weryfikacja |
+|---|---|---|---|
+| Modele danych i wczytywanie przepisów z JSON | Iwona | Prowadził pole po polu, wykrył problem z kodowaniem polskich znaków | Walidacja pliku z przepisami, przypadki brzegowe |
+| RAG: dokumenty, vector store, wyszukiwanie | Iwona | Wskazał wzorce z notebooka 03a, zaproponował testy bez API (sztuczne embeddingi) | `python -m pytest`, próbne wyszukiwanie na API |
+| Ranking i rekomendacja | Iwona | Rozbił zadanie na małe kroki, wykrył niezgodną nazwę w liście produktów „zawsze w domu” | `python -m pytest`, ranking na pliku z przepisami |
+| Test na prawdziwych embeddingach | Iwona | Wskazówki do pomijania testu bez klucza API (`skipif`), uruchomienie z kluczem i bez | 32 testy; bez klucza test pominięty |
+| CI (GitHub Actions) i pre-commit z ruff | Iwona | Wyjaśnił strukturę plików YAML i działanie haczyków gita, sprawdził aktualne wersje akcji | Zielony przebieg CI na pull requeście; `pre-commit run --all-files` |
+| Tool calling (w toku) | Iwona | Pomógł zaprojektować narzędzie (model podaje tylko składniki, indeks budowany raz – fabryka narzędzia), pokazał, co widzi model | Schemat narzędzia i próbne wywołanie bez API; 32 testy |
+| Vision | Julia | _do uzupełnienia_ | |
+| Interfejs Streamlit | Julia | _do uzupełnienia_ | |
 
-## Zakres użycia
-- Agent prowadził pytaniami i wskazówkami, sprawdzał napisany przeze mnie kod, uruchamiał testy i przypadki brzegowe.
-- Cały kod .py (aplikacja i testy) napisałam sama. Agent edytował tylko pliki pomocnicze: `CLAUDE.md`, `AGENTS_REPORT.md`, opisy pull requestów.
-- Polecenie „pokaż rozwiązanie” (gotowy kod od agenta) nie zostało użyte.
+## 3. Konfiguracja
+- `CLAUDE.md` – opis projektu, kontrakt danych, konwencje, komendy.
+- `.claude/output-styles/tutor.md` – tryb korepetytora: agent wyjaśnia, wskazuje wzorce i sprawdza kod, ale go nie pisze. Gotowe rozwiązanie tylko na wyraźne polecenie „pokaż rozwiązanie” i z wpisem w raporcie (nie zostało użyte).
+- `.claude/settings.json` – blokada edycji .py/.ipynb, odczytu `.env` oraz `git commit`/`push`.
 
-## Dziennik
-| Data | Zadanie | Co zrobił agent | Co nie zadziałało | Co poprawiłam ręcznie | Jak zweryfikowałam |
-|---|---|---|---|---|---|
-| 27.11.2026 | Szkielet repozytorium | Nic – szkielet i konfigurację przygotowałam ręcznie | – | – | `git status`, przegląd plików |
-| 30.11.2026 | Modele danych przepisu (Pydantic) | Wskazał błędy stylu PEP 8, prowadził pytaniami pole po polu, sprawdzał walidację na danych z JSON | Naciskał na drobne poprawki stylu, które uznałam za nieistotne | Cały kod modeli; decyzje projektowe (które pola wymagane) | Walidacja pliku z przepisami i przypadków brzegowych |
-| 2.12.2026 | Wczytywanie przepisów z JSON | Wskazówki krok po kroku, uruchamianie kodu, wykrycie błędu kodowania polskich znaków | Agent uruchamiał kod w innych ustawieniach kodowania znaków niż mój komputer, więc początkowo nie zauważył psujących się polskich liter; za dużo uwag naraz | Cały kod funkcji | Uruchomienie na pliku z przepisami i na nieistniejącym pliku |
-| 3.12.2026 | Testy pytest, opis przepisu do wyszukiwania | Wyjaśnił podstawy pytest, podsuwał przypadki testowe | Przykłady agenta zawierały fragmenty, które łatwo było omyłkowo przenieść do własnego kodu | Kod i 4 testy | `python -m pytest` |
-| 4.12.2026 | Przygotowanie przepisów do RAG (`Document`) | Wskazówki, wykrycie błędnego automatycznego importu podpowiedzianego przez IDE | – | Kod i test | `python -m pytest` (5 testów) |
-| 11.12.2026 | Vector store, wyszukiwanie przepisów, 30 przepisów | Wskazał wzorce w notebooku z zajęć, zaproponował test bez API (sztuczne embeddingi), sprawdził wyszukiwanie na prawdziwym API | Wskazał niewłaściwy fragment materiałów z zajęć; przy jednym błędzie jego wskazówki były za mało konkretne i potrzebowałam kilku prób | Kod, 2 testy, przepisy | `python -m pytest` (27 testów), próbne wyszukiwanie |
-| 12.12.2026 | Ranking przepisów (wybór 3 najlepszych do zawartości lodówki) i połączenie go z wyszukiwaniem | Rozbił zadanie na małe kroki, wykrył niezgodną nazwę w liście produktów „zawsze w domu” („mąka” zamiast „mąka pszenna”) | Na początku podał kilka kroków i pytań w jednej wiadomości – przestałam rozumieć, przez co się pogubiłam | Cały kod rankingu, funkcji łączącej wyszukiwanie z rankingiem i 4 testy; decyzje: lista produktów „zawsze w domu” (sól, olej…), wynik 1.0 dla przepisu bez składników z lodówki, przy remisie kolejność z wyszukiwania | `python -m pytest` (31 testów), próba rankingu na pliku z przepisami |
+Dlaczego tak: każdą linijkę kodu musimy umieć obronić, więc kod piszemy same.
 
-## Wnioski
-- **Zadziałało:**
-  - Agent nie pisał kodu, tylko naprowadzał i sprawdzał, dzięki czemu rozumiem i mogę obronić każdą linię.
-  - Agent uruchamiał mój kod i testy, więc jego uwagi opierały się na faktycznych wynikach, a nie na domysłach.
-  - Agent zaproponował test wyszukiwania przepisów bez łączenia z OpenAI (zamiast prawdziwego modelu embeddingów – prosty zamiennik do testów). Taki test nic nie kosztuje i może działać automatycznie na GitHubie.
-- **Nie zadziałało:**
-  - Agent uruchamiał kod w innych ustawieniach niż mój komputer (inne kodowanie znaków), więc początkowo nie zauważył, że u mnie polskie litery w przepisach się psują. Błąd wyszedł dopiero przy ponownym sprawdzeniu.
-  - Zdarzały się pomyłki agenta, np. wskazanie niewłaściwego fragmentu materiałów z zajęć.
-  - Na początku agent podawał po kilka uwag naraz i nie zawsze jasno, co spowalniało pracę. Po mojej prośbie wskazówki stały się krótsze i bardziej konkretne.
-- **Ręcznie:** cały kod aplikacji i testów napisałam sama; agent zmieniał tylko pliki z dokumentacją.
+## 4. Co zadziałało, a co nie
+**Zadziałało:**
+- Agent nie pisał kodu, tylko naprowadzał i sprawdzał – rozumiemy i możemy obronić każdą linię.
+- Agent uruchamiał nasz kod i testy, więc jego uwagi opierały się na faktycznych wynikach, a nie na domysłach.
+- Testy bez łączenia z OpenAI (sztuczne embeddingi) nic nie kosztują i mogą działać automatycznie na GitHubie; test na prawdziwym API pomija się bez klucza.
+
+**Nie zadziałało:**
+- Agent podawał na początku po kilka uwag i pytań w jednej wiadomości, a krótkie przykłady ginęły w dłuższym tekście. Po naszej prośbie wskazówki stały się krótsze: jeden krok na raz, ale przy nowych tematach (YAML, tool calling) problem wracał i trzeba było o to prosić ponownie.
+- Agent czasem naciskał na drobne poprawki stylu, które uznałyśmy za nieistotne.
+- Agent nie zawsze wyjaśniał cel kroku, zanim o niego poprosił, przez co trudno było zrozumieć, czego oczekuje.
+- _Julia: do uzupełnienia_
+
+## 5. Co musiałyśmy poprawić ręcznie
+- Agent uruchamiał kod z innymi ustawieniami kodowania znaków niż nasze komputery i początkowo nie zauważył, że polskie litery w przepisach się psują – błąd wyszedł dopiero przy ponownym sprawdzeniu.
+- Agent wskazał niewłaściwy fragment materiałów z zajęć – właściwy wzorzec znalazłyśmy same.
+- Przykłady agenta zawierały fragmenty, które łatwo było omyłkowo przenieść do własnego kodu – pilnowałyśmy, żeby pisać od zera.
+- IDE podpowiedziało błędny automatyczny import – agent go wykrył, poprawiłyśmy ręcznie.
+- Agent podał przestarzałe wersje akcji GitHub (`checkout@v4`, `setup-python@v5`) – dopiero na naszą prośbę sprawdził najnowsze i zaktualizowałyśmy je do `@v7`.
+- Agent zaproponował utworzenie gałęzi CI od gałęzi z niescalonymi zmianami – po naszym pytaniu, czy CI nie powinno być wcześniej, zmienił radę na gałąź od `main`, niezależną od innych pull requestów.
+- _Julia: do uzupełnienia_
