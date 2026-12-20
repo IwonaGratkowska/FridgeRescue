@@ -5,7 +5,7 @@ Aplikacja „co ugotować z tego, co mam w lodówce”: zdjęcie lub ręczne wpi
 
 ## Stos
 Python, Streamlit, LangChain, langchain-openai, InMemoryVectorStore, Pydantic, LangSmith, pytest, GitHub Actions. Bez FastAPI, LangGraph i multi-agentów.
-Modele z zajęć: `gpt-5.4-mini` (LLM), `text-embedding-3-small` (embeddingi).
+Modele OpenAI: LLM do wyboru. Embeddingi `text-embedding-3-small` – ten sam model do budowy indeksu i do zapytań.
 
 ## Struktura
 - `frontend/` – interfejs Streamlit
@@ -37,7 +37,12 @@ Modele z zajęć: `gpt-5.4-mini` (LLM), `text-embedding-3-small` (embeddingi).
 - Na później (opcjonalnie): pole `aliases` z odmianami nazwy i wersja angielska.
 
 ## Komendy
-Do uzupełnienia, gdy powstanie kod (uruchomienie, testy, lint).
+Z katalogu głównego projektu, w aktywnym `.venv`:
+- instalacja zależności: `python -m pip install -r requirements.txt`
+- klucz API: skopiuj `.env.example` do `.env` i uzupełnij `OPENAI_API_KEY`
+- testy: `python -m pytest` (bez wywołań API)
+- uruchomienie aplikacji: do uzupełnienia po scaleniu interfejsu Streamlit
+- lint: nie skonfigurowany
 
 ## Konwencje
 - PEP 8, type hints, Pydantic dla danych przekazywanych między modułami.
