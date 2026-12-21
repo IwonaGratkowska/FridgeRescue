@@ -8,4 +8,5 @@ pydantic
 pytest
 Pillow
 pillow-heif
+streamlit
 pre-commit

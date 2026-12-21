@@ -82,8 +82,9 @@ def test_product_rejects_legacy_unknown_unit():
         )
 
 
+@pytest.mark.parametrize("in_memory", [False, True])
 def test_recognize_products_normalizes_quantities_and_sends_real_jpeg(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, in_memory
 ):
     path = tmp_path / "photo.png"
     with Image.new("RGB", (12, 8), "green") as source:
@@ -113,7 +114,8 @@ def test_recognize_products_normalizes_quantities_and_sends_real_jpeg(
     monkeypatch.setattr(vision, "load_dotenv", lambda: None)
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
 
-    result = vision.recognize_products(path)
+    file = BytesIO(path.read_bytes()) if in_memory else path
+    result = vision.recognize_products(file)
 
     assert [(item.quantity, item.unit) for item in result.products] == [
         (1, "l"), (None, None), (None, None), (None, None), (None, None),
