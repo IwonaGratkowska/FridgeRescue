@@ -14,7 +14,8 @@ Agent działał jako korepetytor: prowadził pytaniami i wskazówkami, wskazywa�
 | Ranking i rekomendacja | Iwona | Rozbił zadanie na małe kroki, wykrył niezgodną nazwę w liście produktów „zawsze w domu” | `python -m pytest`, ranking na pliku z przepisami |
 | Test na prawdziwych embeddingach | Iwona | Wskazówki do pomijania testu bez klucza API (`skipif`), uruchomienie z kluczem i bez | 32 testy; bez klucza test pominięty |
 | CI (GitHub Actions) i pre-commit z ruff | Iwona | Wyjaśnił strukturę plików YAML i działanie haczyków gita, sprawdził aktualne wersje akcji | Zielony przebieg CI na pull requeście; `pre-commit run --all-files` |
-| Tool calling (w toku) | Iwona | Pomógł zaprojektować narzędzie (model podaje tylko składniki, indeks budowany raz – fabryka narzędzia), pokazał, co widzi model | Schemat narzędzia i próbne wywołanie bez API; 32 testy |
+| Tool calling (w toku) | Iwona | Pomógł zaprojektować narzędzie (model podaje tylko składniki, indeks budowany raz – fabryka narzędzia) i czytelny wynik dla modelu (nazwa, składniki, brakuje), pokazał, co widzi model; wykrył błąd składni, którego testy nie łapały, bo żaden nie importował pliku | Testy narzędzia bez API (formatowanie obu przypadków, `.invoke` na sztucznych embeddingach); 35 testów |
+| Review pull requesta z interfejsem Streamlit | Iwona | Przygotował listę uwag do omówienia (m.in. kontrakt danych bez daty ważności, miejsce testów, położenie `app.py`); decyzję, które uwagi wysłać, i treść komentarzy ustaliła Iwona | Komentarze w review na GitHubie |
 | Vision | Julia | _do uzupełnienia_ | |
 | Interfejs Streamlit | Julia | _do uzupełnienia_ | |
 
@@ -43,5 +44,6 @@ Dlaczego tak: każdą linijkę kodu musimy umieć obronić, więc kod piszemy sa
 - Przykłady agenta zawierały fragmenty, które łatwo było omyłkowo przenieść do własnego kodu – pilnowałyśmy, żeby pisać od zera.
 - IDE podpowiedziało błędny automatyczny import – agent go wykrył, poprawiłyśmy ręcznie.
 - Agent podał przestarzałe wersje akcji GitHub (`checkout@v4`, `setup-python@v5`) – dopiero na naszą prośbę sprawdził najnowsze i zaktualizowałyśmy je do `@v7`.
+- Komentarze do review zaproponowane przez agenta były zbyt techniczne – na naszą prośbę przeredagował je prostszym językiem.
 - Agent zaproponował utworzenie gałęzi CI od gałęzi z niescalonymi zmianami – po naszym pytaniu, czy CI nie powinno być wcześniej, zmienił radę na gałąź od `main`, niezależną od innych pull requestów.
 - _Julia: do uzupełnienia_
