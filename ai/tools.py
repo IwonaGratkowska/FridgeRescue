@@ -1,13 +1,20 @@
+from langchain_core.tools import BaseTool, tool
 from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_core.tools import tool
 
+from ai.ranking import RankedRecipe
 from ai.recipes import Recipe
 from backend.recommend import recommend
 
 
+def format_recipe(ranked_recipe: RankedRecipe) -> str:
+    ingredients = ', '.join(ingredient.name for ingredient in ranked_recipe.recipe.ingredients)
+    label = ', '.join(ranked_recipe.missing) if ranked_recipe.missing else "nic"
+    return f"{ranked_recipe.recipe.name} | składniki: {ingredients} | brakuje: {label}"
+
+
 def make_recommend_tool(
         vector_store: InMemoryVectorStore,
-        recipes: list[Recipe]):
+        recipes: list[Recipe]) -> BaseTool:
     @tool(parse_docstring=True)
     def recommend_recipes(available: list[str]) -> str:
         """Gets ingredients that are available from user,
@@ -20,10 +27,6 @@ def make_recommend_tool(
             vector_store=vector_store,
             recipes=recipes,
             available=available)
-        lines = [
-            (f"id: {r.recipe.id}, "
-             f"nazwa: {r.recipe.name}, "
-             f"brakuje: {', '.join(r.missing)}")
-            for r in ranking]
+        lines = [format_recipe(r) for r in ranking]
         return '\n'.join(lines)
     return recommend_recipes
