@@ -34,3 +34,10 @@ def test_recommend_tool_returns_lines():
     lines = result.split("\n")
     assert len(lines) == 2
     assert "brakuje: nic" in lines[0]
+
+
+def test_format_recipe_urgent():
+    recipe = make_recipe("test", ["jajko", "mleko"])
+    ranked = RankedRecipe(recipe=recipe, matched=["jajko"], missing=["mleko"], score=0.5, urgent_used=["jajko"])
+    result = ai.tools.format_recipe(ranked)
+    assert result == "test | składniki: jajko, mleko | brakuje: mleko | kończy się termin: jajko"
