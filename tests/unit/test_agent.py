@@ -5,7 +5,7 @@ from langchain_core.messages import AIMessage
 from langchain_core.vectorstores import InMemoryVectorStore
 
 import ai.tools
-from ai.agent import MAX_ITERATIONS, recommend_with_agent
+from ai.agent import MAX_ITERATIONS, build_user_message, recommend_with_agent
 from ai.documents import recipes_to_documents
 from tests.unit.test_ranking import make_recipe
 
@@ -41,3 +41,14 @@ def test_limit():
     model = GenericFakeChatModel(messages=iter([ask_tool]*MAX_ITERATIONS))
     with pytest.raises(RuntimeError):
         recommend_with_agent(model=model, tool=tool, ingredients=["jajko", "mleko"])
+
+
+def test_build_user_message():
+    assert (build_user_message(["jajko", "mleko"]) ==
+            "Mam w lodówce: jajko, mleko")
+    result = build_user_message(["jajko", "mleko"],
+                                urgent={"mleko", "jajko"},
+                                expired={"szynka"})
+    assert result == ("Mam w lodówce: jajko, mleko. "
+                      "Kończy się termin: jajko, mleko. "
+                      "Po terminie: szynka")
