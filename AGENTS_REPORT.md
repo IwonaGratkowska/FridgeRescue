@@ -15,6 +15,7 @@ Agent działał jako korepetytor: prowadził pytaniami i wskazówkami, wskazywa�
 | Test na prawdziwych embeddingach | Iwona | Wskazówki do pomijania testu bez klucza API (`skipif`), uruchomienie z kluczem i bez | 32 testy; bez klucza test pominięty |
 | CI (GitHub Actions) i pre-commit z ruff | Iwona | Wyjaśnił strukturę plików YAML i działanie haczyków gita, sprawdził aktualne wersje akcji | Zielony przebieg CI na pull requeście; `pre-commit run --all-files` |
 | Tool calling | Iwona | Pomógł zaprojektować narzędzie i pętlę wywołań z limitem (wzorzec 04a), wykrył błąd składni, którego testy nie łapały | Testy bez API (narzędzie, pętla, limit) na fałszywym modelu, test na prawdziwym modelu; 38 testów |
+| Zero Waste | Iwona | Rozbił etap na kroki (kontrakt z datą, funkcje dat, premia w rankingu, narzędzie, prompt) i pilnował przypadków granicznych w testach ze stałą datą „dziś” | 46 testów bez API |
 | Review pull requesta z interfejsem Streamlit | Iwona | Przygotował listę uwag do omówienia (m.in. kontrakt danych bez daty ważności, miejsce testów, położenie `app.py`); decyzję, które uwagi wysłać, i treść komentarzy ustaliła Iwona | Komentarze w review na GitHubie |
 | Vision | Julia | _do uzupełnienia_ | |
 | Interfejs Streamlit | Julia | _do uzupełnienia_ | |
@@ -31,6 +32,7 @@ Dlaczego tak: każdą linijkę kodu musimy umieć obronić, więc kod piszemy sa
 - Agent nie pisał kodu, tylko naprowadzał i sprawdzał – rozumiemy i możemy obronić każdą linię.
 - Agent uruchamiał nasz kod i testy, więc jego uwagi opierały się na faktycznych wynikach, a nie na domysłach.
 - Testy bez łączenia z OpenAI (sztuczne embeddingi) nic nie kosztują i mogą działać automatycznie na GitHubie; test na prawdziwym API pomija się bez klucza.
+- Agent sprawdził kod interfejsu z pull requesta Julii i zauważył, że premia doliczana do `score` dałaby w aplikacji „Dopasowanie: 120%” – premię przeniosłyśmy do klucza sortowania.
 
 **Nie zadziałało:**
 - Agent podawał na początku po kilka uwag i pytań w jednej wiadomości, a krótkie przykłady ginęły w dłuższym tekście. Po naszej prośbie wskazówki stały się krótsze: jeden krok na raz, ale przy nowych tematach (YAML, tool calling) problem wracał i trzeba było o to prosić ponownie.
@@ -47,4 +49,5 @@ Dlaczego tak: każdą linijkę kodu musimy umieć obronić, więc kod piszemy sa
 - Komentarze do review zaproponowane przez agenta były zbyt techniczne – na naszą prośbę przeredagował je prostszym językiem.
 - Agent zaproponował utworzenie gałęzi CI od gałęzi z niescalonymi zmianami – po naszym pytaniu, czy CI nie powinno być wcześniej, zmienił radę na gałąź od `main`, niezależną od innych pull requestów.
 - Agent zaproponował w teście limitu liczbę wpisaną na sztywno – zauważyłyśmy, że test nie sprawdzałby wtedy faktycznej wartości z funkcji; wprowadziłyśmy stałą `MAX_ITERATIONS` używaną w funkcji i w teście.
+- Agent proponował odłożyć do integracji odfiltrowanie produktów przeterminowanych z listy dostępnych składników – uznałyśmy to za istotne i dodałyśmy filtr od razu.
 - _Julia: do uzupełnienia_
