@@ -27,3 +27,14 @@ def expired(ingredients: list[FridgeIngredient], today: date) -> set[str]:
         if days_left(ingredient.expiry_date, today) < 0:
             to_throw.add(ingredient.name)
     return to_throw
+
+
+def usable(ingredients: list[FridgeIngredient], today: date) -> list[str]:
+    to_use: list[str] = []
+    for ingredient in ingredients:
+        if ingredient.expiry_date is None:
+            to_use.append(ingredient.name)
+            continue
+        if days_left(ingredient.expiry_date, today) >= 0:
+            to_use.append(ingredient.name)
+    return to_use

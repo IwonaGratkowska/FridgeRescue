@@ -25,3 +25,7 @@ def test_expiring_soon():
 
 def test_expired():
     assert zw.expired(INGREDIENTS, TODAY) == {"szynka"}
+
+
+def test_usable():
+    assert zw.usable(INGREDIENTS, TODAY) == ["mleko", "jogurt", "ser", "ryż"]
